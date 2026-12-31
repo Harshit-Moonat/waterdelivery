@@ -18,3 +18,7 @@ h1{font-size:22px;margin:10px 0}h2{margin:4px 0}h3{margin:14px 0 4px;color:var(-
 input,textarea{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px}textarea{width:100%}
 input[type=checkbox]{width:24px;height:24px}.q{width:64px}.e{width:100%;margin:2px 0;padding:6px 8px;font-size:14px}.e:first-child{font-weight:700}
 .b{width:100%;margin:8px 0;padding:14px;border:0;border-radius:10px;background:var(--ac);color:var(--ai);font:inherit;font-weight:700}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}.tabs button{flex:1;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}.tabs .on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.chips{display:flex;gap:6px;margin-top:10px}.chip{flex:1}.chip input{display:none}.chip span{display:block;text-align:center;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--card)}.chip input:checked+span{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.lb{display:block;font-size:12px;color:var(--mu);margin-top:8px}.lb input,.lb select{display:block;width:100%;margin-top:2px;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:10px}
+.r2{display:flex;gap:6px}.r2 .lb{flex:1;min-width:0}.b.alt{background:var(--card);color:var(--ac);border:1px solid var(--ac)}
