@@ -1,0 +1,13 @@
+const {JSDOM}=require('jsdom'),fs=require('fs'),a=require('assert');
+const dom=new JSDOM(fs.readFileSync('www/index.html','utf8'),{url:'https://localhost/',runScripts:'outside-only'});
+const w=dom.window;w.eval(fs.readFileSync('www/logic.js','utf8'));w.eval(fs.readFileSync('www/app.js','utf8'));
+const $=s=>w.document.querySelector(s);
+a.ok($('#app').textContent.includes('Daily Cans')&&$('.tile.off').disabled);
+w.go('ev');a.ok($('#app').textContent.includes('Today:'));
+w.add();$('#pt').value='मोनू कटकानी जी\n11/12/26\nसुबह बोतल 30\nमोहन टॉकीज';w.ps();
+a.ok($('#sb').innerHTML.includes('मोहन टॉकीज'));w.sv();
+const S=JSON.parse(w.localStorage.getItem('orderbook-data'));a.strictEqual(S.orders.length,1);a.strictEqual(S.orders[0].location,'मोहन टॉकीज');
+w.dv('2026-12-11');a.ok($('#sb').innerHTML.includes('value="30"'));w.ef(S.orders[0].id,'phone','98765 43210');
+a.strictEqual(JSON.parse(w.localStorage.getItem('orderbook-data')).orders[0].phone,'98765 43210');
+a.ok(w._ob.back());a.ok(w._ob.back()===true);a.strictEqual(w._ob.back(),false);
+console.log('ui ok');
